@@ -1,0 +1,9 @@
+# Pinned for Kaggle — use kaggle/install.sh (Unsloth official snippet).
+# Do NOT pip install torch; Kaggle image ships torch+CUDA.
+
+unsloth
+datasets
+peft
+bitsandbytes
+accelerate
+pyyaml

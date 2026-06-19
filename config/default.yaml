@@ -1,0 +1,55 @@
+truncation: 20
+surplus_min: 20
+verify_terms:
+  min_terms: 50
+  max_total_digits: 50000
+sample_k: 32
+temperatures: [0.2, 0.6, 0.9]
+eval_seed: 42
+date_cutoff: "2025-01-01"
+
+splits:
+  dev_frac: 0.05
+  test_frac: 0.05
+  seed: 42
+  max_per_sig: 50
+  max_dev_records: 1000
+  max_test_records: 2000
+  noise_negative_count: 200
+  noise_split: test
+
+mirror:
+  throttle_seconds: 1.0
+  user_agent: "oeis-discover-research/0.1"
+  db_path: "./storage/mirror/oeis.db"
+  cache_dir: "./storage/cache"
+
+sandbox:
+  timeout_seconds: 10
+  memory_mb: 512
+
+mlx:
+  model: "Qwen/Qwen2.5-Math-1.5B-Instruct"
+  data_dir: "./storage/processed"
+  lora_config: "config/mlx_lora.yaml"
+
+cuda:
+  model: "Qwen/Qwen2.5-Math-1.5B-Instruct"
+  data_train: "kaggle_train.jsonl"
+  data_valid: "kaggle_valid.jsonl"
+  use_unsloth: true
+  target_modules: ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+  r: 16
+  lora_alpha: 32
+  batch_size: 2
+  gradient_accumulation_steps: 2
+  num_epochs: 1.0
+  max_seq_length: 1024
+  learning_rate: 1.0e-4
+  seed: 42
+  hub_repo: null
+  save_steps: 500
+  model_7b:
+    load_in_4bit: true
+    batch_size: 1
+    gradient_accumulation_steps: 4
